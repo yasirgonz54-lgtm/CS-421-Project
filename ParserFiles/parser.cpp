@@ -357,14 +357,19 @@ void scanner(tokentype& tt, string& w)
 // ** Need syntaxerror1 and syntaxerror2 functions (each takes 2 args)
 //    to display syntax error messages as specified by me.  
 
-// Type of error: **
-// Done by: ** 
-void syntaxerror1(  ){    }
+// Type of error: Match fails, next token is not expect token_type.
+// Done by: Yasir Gonzalez
+void syntaxerror1(tokentype expected, string lexeme){
+    cout << "SYNTAX ERROR: expected " << tokenName[expected] << " but found " << lexeme << endl;
+    exit(1);
+}
 
-// Type of error: **
-// Done by: ** 
-void syntaxerror2(  ) {    }
-
+// Type of error: unexpected token, swtich default in parser function.
+// Done by: Yasir Gonzalez
+void syntaxerror2(string saved_lexeme, string parserFunction) {
+    cout << "SYNTAX ERROR: unexpected " << saved_lexeme << " found in " << parserFunction << endl;
+    exit(1);
+}
 // ** Need the updated match and next_token with 2 global vars
 // saved_token and saved_lexeme
 
