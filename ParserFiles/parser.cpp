@@ -1,6 +1,7 @@
 #include<iostream>
 #include<fstream>
 #include<string>
+#include<map>
 using namespace std;
 
 /* INSTRUCTION:  Complete all ** parts.
@@ -456,26 +457,133 @@ void after_subject()
 }
 
 // Grammar: 4  <after_noun> -> <be> PERIOD | DESTINATION <verb> <tense> PERIOD | OBJECT <after_object>
-// Done by: **
-
+// Done by: Preston Hizon
+void after_noun()
+{
+   cout << "Processing <after_noun>" << endl;
+   tokentype t = next_token();
+   if (t == IS || t == WAS) //start of <be>
+   {         
+      be();
+      match(PERIOD);
+   }
+   else if (t == DESTINATION) // start of DESTINATION
+   { 
+      match(DESTINATION);
+      verb();
+      tense();
+      match(PERIOD);
+   }
+   else if (t == OBJECT) // start of OBJECT
+   { 
+      match(OBJECT);
+      after_object();
+   }
+   else 
+   {
+      syntaxerror2(saved_lexeme, "after_noun");
+   }
+}
 // Grammar: 5  <after_object> -> <verb> <tense> PERIOD | <noun> DESTINATION <verb> <tense> PERIOD
-// Done by: **
-
+// Done by: Preston Hizon
+void after_object()
+{
+   cout << "Processing <after_object>" << endl;
+   tokentype t = next_token();
+   if (t == WORD2) //start of <verb>
+   {         
+      verb();
+      tense();
+      match(PERIOD);
+   }
+   else if (t == WORD1 || t == PRONOUN) // start of <noun>
+   { 
+      noun();
+      match(DESTINATION);
+      verb();
+      tense();
+      match(PERIOD);
+   }
+   else 
+   {
+      syntaxerror2(saved_lexeme, "after_object");
+   }
+}
 // Grammar: 6  <connector> -> CONNECTOR | epsilon
-// Done by: **
-
+// Done by: Preston Hizon
+void connector()
+{
+   cout << "Processing <connector>" << endl;
+   tokentype t = next_token();
+   if (t == CONNECTOR) //if the token is a CONNECTOR
+   {
+      match(CONNECTOR); //match it
+   }
+   else //if the token is not a CONNECTOR, do nothing (epsilon)
+   {
+      cout << "Epsilon production for <connector>" << endl;
+   }
+}
 // Grammar: 7  <noun> -> WORD1 | PRONOUN
-// Done by: **
-
+// Done by: Preston Hizon
+void noun()
+{
+   cout << "Processing <noun>" << endl;
+   tokentype t = next_token();
+   if (t == WORD1 || t == PRONOUN)
+   {
+      match(t);
+   }
+   else
+   {
+      syntaxerror2(saved_lexeme, "noun");
+   }
+}
 // Grammar: 8  <verb> -> WORD2
-// Done by: **
-
+// Done by: Preston Hizon
+void verb()
+{
+   cout << "Processing <verb>" << endl;
+   tokentype t = next_token();
+   if (t == WORD2)
+   {
+      match(WORD2);
+   }
+   else
+   {
+      syntaxerror2(saved_lexeme, "verb");
+   }
+}
 // Grammar: 9  <be> -> IS | WAS
-// Done by: **
-
+// Done by: Preston Hizon
+void be()
+{
+   cout << "Processing <be>" << endl;
+   tokentype t = next_token();
+   if (t == IS || t == WAS)
+   {
+      match(t);
+   }
+   else
+   {
+      syntaxerror2(saved_lexeme, "be");
+   }
+}
 // Grammar: 10  <tense> -> VERBPAST | VERBPASTNEG | VERB | VERBNEG
-// Done by: **
-
+// Done by: Preston Hizon
+void tense()
+{
+   cout << "Processing <tense>" << endl;
+   tokentype t = next_token();
+   if (t == VERBPAST || t == VERBPASTNEG || t == VERB || t == VERBNEG)
+   {
+      match(t);
+   }
+   else
+   {
+      syntaxerror2(saved_lexeme, "tense");
+   }
+}
 
 void story(){
    // **
