@@ -9,7 +9,7 @@ do not list their name!!!!!
 1.State who did what by indicating: 
   Member A tasks (update rules) - who: Carly Truong
   Member B tasks (copy parser functions, add comments) - who:
-  Member C tasks (dictionary and getEword) - who:
+  Member C tasks (dictionary and getEword) - who: Yasir Gonzalez
   Who updated which parser functions?
    functions                who
    string story();          Carly Truong
@@ -17,12 +17,12 @@ do not list their name!!!!!
    string sentence();       Carly Truong
    string after_subject();  Carly Truong
    string after_noun();     Carly Truong
-   string after_object();   ---------
-   string connector();      ---------
-   string noun();           ---------
-   string verb();           ---------
-   string be();             ---------
-   string tense();          ---------
+   string after_object();   Yasir Gonzalez
+   string connector();      Yasir Gonzalez
+   string noun();           Yasir Gonzalez
+   string verb();           Yasir Gonzalez
+   string be();             Yasir Gonzalez
+   string tense();          Yasir Gonzalez
   
 
 2. You have included all the required comments?

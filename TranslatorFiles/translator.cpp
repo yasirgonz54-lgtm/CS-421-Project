@@ -1,6 +1,7 @@
 #include<iostream>
 #include<fstream>
 #include<string>
+#include <map>
 using namespace std;
 
 /* INSTRUCTION:  Complete all ** parts.
@@ -616,7 +617,34 @@ void tense()
 // ** Additions to parser.cpp here:
 //    getEword() - using the current saved_lexeme, look up the English word
 //                 in Lexicon. If it is there return the English word, otherwise return the original lexeme
-//  Done by: ** 
+//  Done by: Yasir Gonzalez
+
+
+string getEword(const string& word){
+  static const map<string, string> lexicon = {
+    {"watashi", "I/me"}, {"anata", "you"}, {"kare", "he/him"}, {"kanojo", "she/her"}, {"sore", "it"}, 
+
+    {"mata", "Also"}, {"soshite", "Then"}, {"shikashi", "However"}, {"dakara", "Therefore"}, 
+
+    {"daigaku", "college"}, {"kurasu", "class"}, {"hon", "book"}, {"tesuto", "test"},
+    {"ie", "home"}, {"isu", "chair"}, {"seito", "student"}, {"sensei", "teacher"}, {"tomodachi", "friend"}, 
+    {"jidoosha", "car"}, {"gyuunyuu", "milk"}, {"biiru", "beer"}, {"choucho", "butterfly"},
+    {"ryouri", "cooking"}, {"toire", "restroom"}, {"gohan", "meal"}, {"okane", "money"},
+
+    {"yasashii", "easy"}, {"muzukashii", "difficult"}, {"ureshii", "pleased"},
+    {"shiawase", "happy"}, {"kanashii", "sad"}, {"omoi", "heavy"}, {"oishii", "delicious"}, 
+    {"tennen", "natural"},
+
+    {"nakI", "cry"}, {"ikI", "go"}, {"tabE", "eat"}, {"ukE", "take"},
+    {"kakI", "write"}, {"yomI", "read"}, {"nomI", "drink"}, {"agE", "give"},
+    {"moraI", "recieve"}, {"butsI", "hit"}, {"kerI", "kick"},
+    {"shaberI", "talk"}, {"yarI", "do"}, {"yorokobI", "enjoy"}
+  };
+
+  auto it = lexicon.find(word);
+  return (it != lexicon.end()) ? it->second :word;
+
+}
 
 // ----- Changes to the parser.cpp content ---------------------
 
@@ -723,26 +751,54 @@ string after_noun() {
 // Grammar: <after_object> -> <verb> <tense> PERIOD | <noun> DESTINATION <verb> <tense> PERIOD
 // Translation: T(<after_object>) = T(<verb>) + T(<tense>)
 //              T(<after_object>) = T(<verb>) + T(<tense>) + "to " + T(<noun>)
-// Done by: 
+// Done by: Yasir Gonzalez
 string after_object() 
 {
-
+  if (next_token() == WORD2){
+    string s1 = verb();
+    string s2 = tense();
+    match(PERIOD);
+    return s1 + s2;
+  } else if (next_token() == WORD1 || next_token() == PRONOUN) {
+    string s1 = noun();
+    match(DESTINATION);
+    string s2 = verb();
+    string s3 = tense();
+    match(PERIOD);
+    return s2 + s3 + "to" + s1;
+  } else {
+    syntaxerror2(saved_lexeme, "after_object");
+  }
+  return "";
 }
 
 // Grammar: <connector> -> CONNECTOR | epsilon
 // Translation: T(<connector>) = getEword(saved_lexeme) + ' '
 //              T(<connector>) = ""
-// Done by: 
+// Done by: Yasir Gonzalez
 string connector() 
 {
-
+  if(next_token() == CONNECTOR) {
+    match(CONNECTOR);
+    return getEword(saved_lexeme) + "";
+  }
+  return "";
 }
 
 // Grammar: <noun> -> WORD1 | PRONOUN
 // Translation: T(<noun>) = getEword(saved_lexeme) + ' '
-// Done by: 
+// Done by: Yasir Gonzalez
 string noun() 
 {
+  if(next_token() == WORD1){
+    match(WORD1);
+  } else if(next_token() == PRONOUN){
+    match(PRONOUN);
+  } else {
+    syntaxerror2(saved_lexeme, "noun"); 
+    return "";
+  }
+  return getEword(saved_lexeme + " ");
 }
 
 // Grammar: <verb> -> WORD2
@@ -750,14 +806,26 @@ string noun()
 // Done by: 
 string verb() 
 {
+  match(WORD2);
+  return getEword(saved_lexeme) + " ";
 }
 
 // Grammar: <be> -> IS | WAS
 // Translation: T(<be>) = "IS "
 //              T(<be>) = "WAS "
-// Done by:
+// Done by: Yasir Gonzalez
 string be() 
 {
+  if (next_token() == IS) {
+    match(IS);
+    return "IS ";
+  } else if(next_token() == WAS) {
+    match(WAS);
+    return "WAS ";
+  } else {
+    syntaxerror2(saved_lexeme, "be");
+  }
+  return "";
 
 }
 
@@ -769,6 +837,22 @@ string be()
 // Done by: 
 string tense() 
 {
+  if (next_token() == VERBPAST){
+    match(VERBPAST);
+    return "VERBPAST ";
+  } else if(next_token() == VERBPASTNEG) {
+    match(VERBPASTNEG);
+    return "VERBPASTNEG";
+  } else if(next_token() == VERB) {
+    match(VERB);
+    return "VERB";
+  } else if(next_token()== VERBNEG){
+    match(VERBNEG);
+    return "VERBNEG";
+  } else {
+    syntaxerror2(saved_lexeme, "tense");
+  }
+  return "";
 }
 //----------- Driver ---------------------------
 
