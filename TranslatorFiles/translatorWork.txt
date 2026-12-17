@@ -1,19 +1,28 @@
 
 Fill this and submit with the file.
 
-GROUP#:
+GROUP#: 10
 
 Must have divided the work as specified.
 If the member did not fully contribute to the assigned part,
 do not list their name!!!!!
 1.State who did what by indicating: 
-  Member A tasks (update rules) - who:
+  Member A tasks (update rules) - who: Carly Truong
   Member B tasks (copy parser functions, add comments) - who:
   Member C tasks (dictionary and getEword) - who:
   Who updated which parser functions?
-   functions         who
-   -------------  ---------
-
+   functions                who
+   string story();          Carly Truong
+   string story_prime();    Carly Truong
+   string sentence();       Carly Truong
+   string after_subject();  Carly Truong
+   string after_noun();     Carly Truong
+   string after_object();   ---------
+   string connector();      ---------
+   string noun();           ---------
+   string verb();           ---------
+   string be();             ---------
+   string tense();          ---------
   
 
 2. You have included all the required comments?
